@@ -1,0 +1,51 @@
+{
+  "schema": "vrs-top60-prospective-v1",
+  "authorization": "User requested maximum autonomous research and focus on Tier1/Tier2 teams while retaining their matches with other tiers. New independent study; previous frozen studies and journals unchanged.",
+  "cohort": "At least one target team has strictly observed VRS rank1..60 in the latest nominal/captured snapshot actually available before common prediction cutoff. Ignore PandaScore event tier. Retain unknown/outside60 opponent. Known BO1/3/5 and unresolved pre-start source match required; no outcome filtering or guessed rank.",
+  "window": {
+    "start": "2026-11-19T00:00:00+00:00",
+    "end": "2027-01-18T00:00:00+00:00",
+    "horizon_minutes": 30,
+    "tolerance_seconds": 120,
+    "primary_minimum_series": 200,
+    "target_series": 300
+  },
+  "recipe": "Same already frozen old-rich-CB50%/smoothed-BO50% control; same frozen VRS scalar and VRS50%/control50% candidate. Compute both really pre-start from common information cutoff. Weights and features unchanged, zero fit or calibration. Control and candidate stored atomically in one immutable paired record.",
+  "sources": "Read existing old dual study cached upcoming and observed_results plus immutable VRS snapshot journal only. Source capture/observations strictly before cutoff; model cutoff and frozen inputs before cutoff; feature histories ended before cutoff. Preserve exact recipe and source snapshots/hashes. Never reconstruct forecasts after the window or from absent old C/D predictions.",
+  "timing": "Both actual control and candidate completion within T-30 +/-120s and pre-start, not merely input timestamp. Record missed eligible schedule revisions independently. One immutable primary pair per source match; no overwrite/reforecast after a primary record.",
+  "settlement": "Use observed finished result with actual begin/end and known winner, source ID/team pair/BO consistency, genuine result availability and actual pre-start/horizon. Store exclusions explicitly. Control/candidate/market comparisons only on same eligible rows; no automatic promotion.",
+  "market": "Reuse manual CSV contract with real receipt before common cutoff and quote age<=15min. Missing quotes remain null; no subscription, scraping or invented price. Late imports never retroactively modify primary records.",
+  "limits": {
+    "new_API_requests": 0,
+    "new_fits": 0,
+    "loop_seconds": 30,
+    "max_journal_bytes": 250000000,
+    "reference_fits": 0
+  },
+  "tests": "Real Red/Green and fast/full; Top60 and unknown-opponent admission, no event-tier gate, strict captured-time/revisions, zero source mutations, same cutoff/pair, exact old recipe, no late completion/backfill, immutable idempotence and actual settlement.",
+  "stop": "Own STOP file and fixed end date; computer required. No changes to prior journals, original source collector, production DB/models/Elo, or baseline-v3 fit budget. Live smoke/coverage diagnostics never enter primary evaluation.",
+  "frozen_at": "2026-11-18T10:23:42.389090+00:00",
+  "candidate_manifest": "C:\\Users\\top_PC\\PycharmProjects\\CS2_Scoring\\reports\\player_vrs_corrected_20261117_v1\\future_candidate\\manifest.json",
+  "candidate_manifest_sha256": "1829eb17038f483159e634802e48e28467b834c13dbd837385014b797b04691e",
+  "baseline_study": "C:\\Users\\top_PC\\PycharmProjects\\CS2_Scoring\\reports\\dual_study_20261117_v1\\frozen",
+  "baseline_journal": "C:\\Users\\top_PC\\PycharmProjects\\CS2_Scoring\\data\\prospective_dual\\dual_study_20261117_v1",
+  "baseline_protocol_sha256": "7a5ddad7592c972184f318ca9eaaf70f096f9956b7ebcc1c37ac048552b4db5f",
+  "baseline_artifact_manifest_sha256": "e59fc2785b14e190ccda76a161869b7601e8de6b0b504b78a61b161195e93002",
+  "inputs_path": "C:\\Users\\top_PC\\PycharmProjects\\CS2_Scoring\\reports\\dual_study_20261117_v1\\frozen\\inputs.json",
+  "inputs_sha256": "a276523d879a6ea7df5e416521746c084b5532eec2faa305a0a89f4ca2f38471",
+  "inputs_available_at": "2026-11-17T13:03:26.579016+00:00",
+  "vrs_journal": "C:\\Users\\top_PC\\PycharmProjects\\CS2_Scoring\\data\\prospective_vrs\\vrs_half_old_20261117_v1",
+  "vrs_source_study": "C:\\Users\\top_PC\\PycharmProjects\\CS2_Scoring\\reports\\vrs_prospective_20261117_v1\\frozen",
+  "vrs_source_study_hashes": {
+    "protocol.json": "dcabe0cc6c13d5bf9dca9e9c01d2bd5f9a346336755c8cfe057a0662b097039a",
+    "runtime_hashes.json": "dc134e1451ced54dc0813e17b10ac2bd53ecdc3e739daf32e3bd7acbd8462a62",
+    "identity_map.json": "a5726a10e250bc3f9c67dce4e9cb192b31fe058a225629fb6ec6e443b0b76961",
+    "source_teams.json": "4de03604236b97858196cb392aa779d15629e4d55ad241d92b50a3b900dba6c5"
+  },
+  "require_capture_reference": true,
+  "loop_seconds": 30,
+  "max_journal_bytes": 250000000,
+  "new_API_requests": 0,
+  "new_fits": 0,
+  "publishable": false
+}
