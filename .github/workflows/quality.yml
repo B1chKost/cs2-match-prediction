@@ -1,0 +1,88 @@
+name: quality
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    outputs:
+      ml: ${{ steps.scope.outputs.ml }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python -m cs2_predictor.ci --base "$BASE_SHA" --head "$GITHUB_SHA" --github-output "$GITHUB_OUTPUT"
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -c tests/constraints-ci.txt -e ".[test]"
+      - run: python -m pytest -m fast --junitxml=reports/fast.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fast-report
+          path: reports/
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -c tests/constraints-ci.txt -e ".[test,demo]"
+      - run: python -m pytest --junitxml=reports/regression.xml
+      - run: python -m cs2_predictor.ml_validation --output reports/frozen-audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-report
+          path: reports/
+  ml-validation:
+    needs: policy
+    if: needs.policy.outputs.ml == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -c tests/constraints-ci.txt -e ".[test]"
+      - run: python -m cs2_predictor.ml_validation --train --output reports/ml-validation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ml-validation-report
+          path: reports/
+  required:
+    if: always()
+    needs: [policy, fast, regression, ml-validation]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce mandatory job results
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        shell: python
+        run: |
+          import json, os
+          jobs = json.loads(os.environ['NEEDS_JSON'])
+          for name in ('policy', 'fast', 'regression'):
+              assert jobs[name]['result'] == 'success', (name, jobs[name]['result'])
+          required = jobs['policy']['outputs']['ml'] == 'true'
+          assert jobs['ml-validation']['result'] == ('success' if required else 'skipped'), jobs['ml-validation']['result']

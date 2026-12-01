@@ -1,0 +1,8 @@
+id,team_a_id,team_a_name,team_b_id,team_b_name,start,end,status,winner_id,best_of,tournament_id,tournament_name,tournament_tier
+small-1,demo-alpha,DEMO Alpha,demo-beta,DEMO Beta,2026-06-01T10:00:00Z,2026-06-01T12:00:00Z,finished,demo-alpha,3,demo-cup,DEMO Cup,A
+small-2,demo-beta,DEMO Beta,demo-gamma,DEMO Gamma,2026-07-01T10:00:00Z,2026-07-01T12:00:00Z,finished,demo-gamma,3,demo-cup,DEMO Cup,A
+small-3,demo-alpha,DEMO Alpha,demo-gamma,DEMO Gamma,2026-08-01T10:00:00Z,2026-08-01T11:00:00Z,finished,demo-gamma,1,demo-cup,DEMO Cup,A
+small-4,demo-alpha,DEMO Alpha,demo-beta,DEMO Beta,2026-09-01T10:00:00Z,2026-09-01T12:00:00Z,finished,demo-beta,3,demo-cup,DEMO Cup,A
+small-5,demo-gamma,DEMO Gamma,demo-beta,DEMO Beta,2026-10-01T10:00:00Z,2026-10-01T14:00:00Z,finished,demo-gamma,5,demo-cup,DEMO Cup,A
+small-6,demo-alpha,DEMO Alpha,demo-beta,DEMO Beta,2026-11-01T10:00:00Z,2026-11-01T12:00:00Z,finished,demo-alpha,3,demo-cup,DEMO Cup,A
+small-7,demo-alpha,DEMO Alpha,demo-gamma,DEMO Gamma,2026-12-01T10:00:00Z,,not_started,,3,demo-cup,DEMO Cup,A

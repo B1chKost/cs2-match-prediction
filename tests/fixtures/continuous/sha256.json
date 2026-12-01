@@ -1,0 +1,15 @@
+{
+    "corrected/catboost.joblib":  "2ee5ff22eec95eba6065e8c410ac797d1185441f275bba62ef3e75856c54856c",
+    "corrected/logistic.joblib":  "66943ad1b6b96ba1b712de1cd73173f80df331d1574e24d7ff398bf02fc22514",
+    "dataset_report.json":  "e6e35d1f4d4381f2cca3615680eb70e6c0fe7e2bfdd7e62522e890355f3d90bc",
+    "evaluation/catboost.joblib":  "5877a75dc05c9f7b1dc928567b0cb1086f071c33b03aa81306f4c70c5f1c7df3",
+    "evaluation/logistic.joblib":  "2e2bd2edd8e23b51bbaad9b8d9f27fa726ea6f59a99252b5e7ecfa39d8437f2d",
+    "golden.json":  "7994f297f4b279f7303622fa31957afc9844289009cd39738b6db21910fce548",
+    "history.csv":  "ef9dde8e2fd178f7af24f30eb84e64ddf65f74ffa3a81925c1cb913384e20fd4",
+    "protocol.json":  "828bc42125fa0fd07a64f1c4620c8eb55ad63a75fc618d741ba5bcaf20b85ebc",
+    "README.md":  "56aaab762135a357e0ab238dce8b6c205f39ee665ca3b9ad853df7a68f2d4935",
+    "refit/catboost.joblib":  "0c456f61e87f5608045f1047d54229e90588d1abafa4df02aa0d28c68983e19e",
+    "refit/logistic.joblib":  "db829fca3619437b0252bde430f73dfcf8829a754b6d6268ddce89a68325ea7a",
+    "spirit_furia_frame.json":  "294561901af797767ae6d4fa26d24882088d9cb2252db478b04da77c94852db7",
+    "temporal_matches.json":  "b97e305b9cd3ef20a423f4a84e2c85ab870a050f177262baaa498f59f599e695"
+}

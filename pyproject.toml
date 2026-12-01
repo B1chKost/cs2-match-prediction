@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs2-predictor"
+version = "0.1.0"
+description = "Local, chronological CS2 prediction MVP"
+requires-python = ">=3.12,<3.14"
+dependencies = ["SQLAlchemy>=2.0,<3", "pandas>=2.2,<3", "numpy>=1.26,<2.3", "scikit-learn>=1.5,<2", "catboost>=1.2.7,<2", "streamlit>=1.40,<2", "requests>=2.32,<3", "python-dotenv>=1,<2", "matplotlib>=3.9,<4", "joblib>=1.4,<2", "Pillow>=10.1,<14",
+    "winrt-Windows.Media.Ocr>=4!0,<5!0; sys_platform == 'win32'",
+    "winrt-Windows.Graphics.Imaging>=4!0,<5!0; sys_platform == 'win32'",
+    "winrt-Windows.Storage.Streams>=4!0,<5!0; sys_platform == 'win32'",
+    "winrt-Windows.Globalization>=4!0,<5!0; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=4!0,<5!0; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections>=4!0,<5!0; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "hypothesis>=6.100,<7", "PyYAML>=6,<7", "pyarrow>=16,<27", "msgpack>=1.1.2,<2"]
+demo = ["awpy==3.3.0", "pyarrow>=16,<27", "msgpack>=1.1.2,<2"]
+
+[tool.setuptools.packages.find]
+include = ["cs2_predictor*", "demo_ingestion*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -ra"
+markers = [
+    "fast: offline unit/property checks, no classifier fitting",
+    "slow: synthetic integration training or Streamlit integration",
+    "integration: temporary SQLite, parser or pipeline integration",
+    "property: generated mathematical invariants",
+    "dem: demo integrity, matching and QC (mocked or optional parser)",
+    "local_audit: explicit opt-in local read-only historical audit",
+    "legacy_defect: documented strict expected failure with issue ID",
+]

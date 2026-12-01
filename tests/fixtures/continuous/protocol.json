@@ -1,0 +1,30 @@
+{
+  "experiment": "baseline_stabilization_v1",
+  "frozen_at_utc": "2026-11-14T22:27:09+00:00",
+  "source_bundle": "3ee11f94c8dd428a93bd4cbb9e714e8a",
+  "data": "immutable/original_bundle/model_ready.csv",
+  "window_start": "2026-05-12T19:36:16.664493+00:00",
+  "train_end_exclusive": "2026-09-12T19:36:16.664493+00:00",
+  "validation_end_exclusive": "2026-10-12T19:36:16.664493+00:00",
+  "old_test_end_exclusive": "2026-11-12T19:36:16.664493+00:00",
+  "old_holdouts_status": "Previously inspected/exposed; diagnostic only, not independent final evaluation",
+  "future_test_start_inclusive": "2026-11-16T00:00:00+00:00",
+  "future_test_start_end_exclusive": "2026-12-16T00:00:00+00:00",
+  "future_test_result_cutoff_exclusive": "2026-12-17T00:00:00+00:00",
+  "future_test_status": "Reserved, unavailable; only S/A/B non-demo matches with immutable pre-start feature snapshots and available result before result cutoff; report exclusions and coverage",
+  "future_comparison": "Frozen evaluation LR/CB, inference-symmetrized evaluation LR/CB, corrected LR/CB and unchanged Elo on identical match IDs; no refits or recalibration",
+  "design": {
+    "pairs": ["wr5", "wr10", "wr20", "count30", "rest", "opp_strength"],
+    "representation": "elo_diff and A-minus-B differences plus signed missing indicators; pooled-side train-only median; BO1/BO5/unknown interactions only, BO3 reference; no standalone BO",
+    "h2h": "excluded from corrected models; legacy artifacts untouched",
+    "missing": "NaN/legacy -999 normalized to NaN, infinities rejected; pooled-side train-only median with 0 fallback for entirely missing training pair, fixed signed indicators",
+    "LR": {"C": 0.1, "max_iter": 1000, "random_state": 42, "fit_intercept": false, "scaler_with_mean": false},
+    "CatBoost": {"iterations": 200, "depth": 4, "learning_rate": 0.04, "loss_function": "Logloss", "random_seed": 42, "thread_count": 2},
+    "augmentation": "training only, original+swapped y complement, half weight per orientation",
+    "guarantee": "p_sym(x)=(p(x)+1-p(swap(x)))/2; applied before existing history fallback and symmetric clipping",
+    "calibration": "10 fixed equal-width bins, weighted ECE and reliability table; no fitted recalibration",
+    "fits": "Exactly one corrected LR fit and one corrected CatBoost fit on the same original 521 training IDs; no grid search, early stopping, or post-holdout changes"
+  },
+  "promotion": "None; no database model_runs writes; production Elo unchanged",
+  "event_level": "Paused; no .dem or event features or downloads"
+}

@@ -1,0 +1,19 @@
+{
+  "dataset_version":"baseline-audit-2026-11-14-v1",
+  "as_of":"2026-11-14T22:00:46.303129+00:00",
+  "raw_schema":"baseline-16-v1",
+  "corrected_schema":"baseline-symmetric-v2",
+  "legacy_version":"3ee11f94c8dd428a93bd4cbb9e714e8a-refit",
+  "corrected_version":"baseline_stabilization_v1-evaluation-521",
+  "note":"Algorithm-specific regression references, not calibrated ground truth. No automatic refresh.",
+  "cases":[
+    {"id":"spirit_furia_bo1","best_of":1,"swapped":false,"legacy_lr":0.5149481589091737,"legacy_cb":0.4327499164960146,"sym_lr":0.44099019680249407,"sym_cb":0.3769124436144313,"corrected_lr":0.3698193705569166,"corrected_cb":0.49557663585809153},
+    {"id":"spirit_furia_bo3","best_of":3,"swapped":false,"legacy_lr":0.4553753739070163,"legacy_cb":0.3909307300832973,"sym_lr":0.43971083558824064,"sym_cb":0.35585663803073464,"corrected_lr":0.561570399834391,"corrected_cb":0.5097698872960548},
+    {"id":"spirit_furia_bo5_missing_h2h","best_of":5,"swapped":false,"legacy_lr":0.39705290993900266,"legacy_cb":0.3239299120028012,"sym_lr":0.44010471051143546,"sym_cb":0.33572292462861075,"corrected_lr":0.01782854410749743,"corrected_cb":0.364367675635621},
+    {"id":"furia_spirit_bo5","best_of":5,"swapped":true,"legacy_lr":0.5168434889161317,"legacy_cb":0.6524840627455797,"sym_lr":0.5598952894885645,"sym_cb":0.6642770753713893,"corrected_lr":0.9821714558925026,"corrected_cb":0.635632324364379},
+    {"id":"cold_teams","kind":"cold","expected_operational":0.5},
+    {"id":"short_history","kind":"short","history_count":4,"elo_diff":100,"expected_operational":0.556025999921154},
+    {"id":"boundary_crossing","kind":"temporal","match_id":1,"expected_train_before_2026_01_03T12":false},
+    {"id":"simultaneous_end","kind":"temporal","match_id":3,"expected_elo_diff":-12.0,"expected_history_count":0,"expected_wr5_a":0.3333333333333333}
+  ]
+}

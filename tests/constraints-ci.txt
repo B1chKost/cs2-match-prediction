@@ -1,0 +1,8 @@
+# Exact versions used by the trusted golden joblib artifacts (Python 3.12).
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.9.1
+catboost==1.2.10
+joblib==1.6.0
+awpy==3.3.0
+msgpack==1.1.2

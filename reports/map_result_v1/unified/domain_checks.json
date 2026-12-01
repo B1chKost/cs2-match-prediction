@@ -1,0 +1,11 @@
+{
+  "production_changed": [],
+  "fingerprint_changed": [],
+  "predictions_unchanged": true,
+  "unique_map_ids": true,
+  "series_disjoint": true,
+  "self_future_leakage_test": true,
+  "serialized_prediction_symmetric": true,
+  "test_exposed": true,
+  "publishable": false
+}
